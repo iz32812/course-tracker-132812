@@ -1,6 +1,6 @@
 
 import './App.css'
-import {useState} from "react";
+import {useCallback, useState} from "react";
 import StudentCard from "./components/StudentCard.jsx";
 import RegisterCourse from "./components/RegisterCourse.jsx";
 
@@ -57,9 +57,11 @@ function App() {
 
   ]);
 
-  const addCourse=(course)=>{
-    setCourses([...courses,course]);
-  };
+// useCallback prevents recreating the function on every render,
+// which helps avoid unnecessary re-renders in child components
+  const addCourse = useCallback((course) => {
+    setCourses((prev) => [...prev, course]);
+  }, []);
 
   return (
   <div>

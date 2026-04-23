@@ -1,22 +1,29 @@
-import {useState} from "react";
+import { useState, useRef } from "react";
 
-function RegisterCourse({onAdd}){
-   const[name,setName]=useState("");
-   const[credits,setCredits]=useState(0);
-   const[grade,setGrade]=useState(5);
-   const[attending,setAttending]=useState(false);
-   const[difficulty,setDifficulty]=useState("Easy");
+function RegisterCourse({ onAdd }) {
+    const nameRef = useRef(null);
+
+    const [name, setName] = useState("");
+    const [credits, setCredits] = useState(0);
+    const [grade, setGrade] = useState(5);
+    const [attending, setAttending] = useState(false);
+    const [difficulty, setDifficulty] = useState("Easy");
 
     const handleSubmit = (e) => {
         e.preventDefault();
+
         if (name.trim() === "") {
-            alert("Course name cannot be empty");
+            // useRef is used here to directly focus the input field
+            // instead of relying only on alerts, improving user experience
+            nameRef.current.focus();
             return;
         }
+
         if (grade < 5 || grade > 10) {
             alert("Grade must be between 5 and 10");
             return;
         }
+
         const newCourse = {
             id: Date.now(),
             name,
@@ -25,6 +32,7 @@ function RegisterCourse({onAdd}){
             attending,
             difficulty
         };
+
         onAdd(newCourse);
 
         setName("");
@@ -33,53 +41,54 @@ function RegisterCourse({onAdd}){
         setAttending(false);
         setDifficulty("Easy");
     };
-        return (
-      <div>
-          <form onSubmit={handleSubmit}>
 
-              <input
-                  type="text"
-                  placeholder="Course name"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-              />
+    return (
+        <div>
+            <form onSubmit={handleSubmit}>
 
-              <input
-                  type="number"
-                  placeholder="Credit hours"
-                  value={credits}
-                  onChange={(e) => setCredits(e.target.value)}
-              />
+                <input
+                    ref={nameRef}
+                    type="text"
+                    placeholder="Course name"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                />
 
-              <input
-                  type="number"
-                  placeholder="Current grade"
-                  value={grade}
-                  onChange={(e) => setGrade(e.target.value)}
-              />
+                <input
+                    type="number"
+                    placeholder="Credit hours"
+                    value={credits}
+                    onChange={(e) => setCredits(e.target.value)}
+                />
 
-              <label>
-                  Attending regularly
-                  <input
-                      type="checkbox"
-                      checked={attending}
-                      onChange={(e) => setAttending(e.target.checked)}
-                  />
-              </label>
+                <input
+                    type="number"
+                    placeholder="Current grade"
+                    value={grade}
+                    onChange={(e) => setGrade(e.target.value)}
+                />
 
-              <select
-                  value={difficulty}
-                  onChange={(e) => setDifficulty(e.target.value)}
-              >
-                  <option>Easy</option>
-                  <option>Moderate</option>
-                  <option>Hard</option>
-              </select>
+                <label>
+                    Attending regularly
+                    <input
+                        type="checkbox"
+                        checked={attending}
+                        onChange={(e) => setAttending(e.target.checked)}
+                    />
+                </label>
 
-              <button type="submit">Register</button>
-          </form>
+                <select
+                    value={difficulty}
+                    onChange={(e) => setDifficulty(e.target.value)}
+                >
+                    <option>Easy</option>
+                    <option>Moderate</option>
+                    <option>Hard</option>
+                </select>
 
-      </div>
+                <button type="submit">Register</button>
+            </form>
+        </div>
     );
 }
 
