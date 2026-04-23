@@ -84,10 +84,10 @@ function RegisterCourse({ onAdd }) {
                     />
                 </label>
 
-                <select
+                <select>
                     value={difficulty}
                     onChange={(e) => setDifficulty(e.target.value)}
-                >
+
                     <option>Easy</option>
                     <option>Moderate</option>
                     <option>Hard</option>
