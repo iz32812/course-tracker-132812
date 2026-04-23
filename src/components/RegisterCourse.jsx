@@ -53,13 +53,18 @@ function RegisterCourse({ onAdd }) {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                 />
-
+                <label>
+                    Credit:
                 <input
                     type="number"
-                    placeholder="Credit hours"
+                    placeholder="Credit"
                     value={credits}
                     onChange={(e) => setCredits(e.target.value)}
                 />
+                </label>
+
+                <label>
+                    Grade:
 
                 <input
                     type="number"
@@ -67,9 +72,10 @@ function RegisterCourse({ onAdd }) {
                     value={grade}
                     onChange={(e) => setGrade(e.target.value)}
                 />
+                </label>
 
                 <label>
-                    Attending regularly
+                    Attending:
                     <input
                         type="checkbox"
                         checked={attending}
