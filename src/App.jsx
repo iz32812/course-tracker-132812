@@ -56,9 +56,9 @@ function App() {
     }
 
   ]);
-
-// useCallback prevents recreating the function on every render,
-// which helps avoid unnecessary re-renders in child components
+  // useCallback is used to keep the same version of the addCourse function between renders.
+  // Without it, React would recreate the function every time the component updates,
+ // which is not needed and can affect performance.
   const addCourse = useCallback((course) => {
     setCourses((prev) => [...prev, course]);
   }, []);
@@ -68,12 +68,12 @@ function App() {
     <h1>Isra Zhaku</h1>
     <h2>Student ID: 132812</h2>
 
-    <h2>Add a new course</h2>
+    <h3>Add a new course</h3>
     <p>If you want to add a new course, fill out the registration form below:</p>
 
     <RegisterCourse onAdd={addCourse}/>
 <br/>
-    <h2>These are my enrolled courses for this semester: </h2>
+    <h3>These are my enrolled courses for this semester: </h3>
 
     {courses.map((course)=>(
         <StudentCard key={course.id} course={course}/>

@@ -13,8 +13,9 @@ function RegisterCourse({ onAdd }) {
         e.preventDefault();
 
         if (name.trim() === "") {
-            // useRef is used here to directly focus the input field
-            // instead of relying only on alerts, improving user experience
+            // useRef is used here to focus the input field directly when the name is empty.
+            // this makes it easier for the user to see where the problem is,
+            // instead of only showing an alert message.
             nameRef.current.focus();
             return;
         }
